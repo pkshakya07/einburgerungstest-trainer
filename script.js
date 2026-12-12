@@ -10,12 +10,189 @@ let selectedAnswer = null;
 let exam = null;
 let examTimerInterval = null;
 
+// ========================================
+// CLOUDFLARE SHARED PROGRESS SYNCHRONISATION
+// ========================================
+
+const SYNC_API = "https://trainer-progress-sync.imshakyapawan.workers.dev";
+const SYNC_PASSWORD_KEY = "einburgerungstest-trainer-sync-password";
+
+let syncPassword = localStorage.getItem(SYNC_PASSWORD_KEY) || "";
+let syncEnabled = false;
+let syncTimer = null;
+let syncInFlight = false;
+let syncPending = false;
+
+function showSyncStatus(message) {
+    let status = document.getElementById("syncStatus");
+
+    if (!status) {
+        status = document.createElement("p");
+        status.id = "syncStatus";
+        status.style.cssText =
+            "font-size:12px;opacity:.75;margin:8px 0;text-align:center";
+
+        document.querySelector("main")?.prepend(status);
+    }
+
+    if (status) status.textContent = message;
+}
+
+function askForSyncPassword() {
+    const entered = prompt(
+        "Enter your Cloudflare SYNC_PASSWORD. Cancel to use this device only."
+    );
+
+    if (!entered) return false;
+
+    syncPassword = entered;
+    localStorage.setItem(SYNC_PASSWORD_KEY, syncPassword);
+    return true;
+}
+
+async function cloudRequest(method, body) {
+    const response = await fetch(SYNC_API, {
+        method,
+        headers: {
+            "X-Sync-Password": syncPassword,
+            ...(body ? {"Content-Type": "application/json"} : {})
+        },
+        ...(body ? {body: JSON.stringify(body)} : {})
+    });
+
+    const text = await response.text();
+
+    let data;
+    try {
+        data = JSON.parse(text);
+    } catch {
+        data = {};
+    }
+
+    if (!response.ok) {
+        const error = new Error(
+            data.error || `Cloud sync error: ${response.status}`
+        );
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+function mergeProgress(local, cloud) {
+    const merged = {...(cloud || {})};
+
+    for (const [id, record] of Object.entries(local || {})) {
+        const existing = merged[id] || {};
+
+        merged[id] = {
+            correct: Math.max(Number(existing.correct) || 0, Number(record.correct) || 0),
+            wrong: Math.max(Number(existing.wrong) || 0, Number(record.wrong) || 0),
+            attempts: Math.max(Number(existing.attempts) || 0, Number(record.attempts) || 0),
+            bookmarked: Boolean(existing.bookmarked || record.bookmarked)
+        };
+    }
+
+    return merged;
+}
+
+async function connectCloudSync() {
+    if (!syncPassword && !askForSyncPassword()) {
+        showSyncStatus("Device-only mode · cloud sync not connected");
+        return;
+    }
+
+    try {
+        const data = await cloudRequest("GET");
+
+        progress = mergeProgress(progress, data.progress || {});
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            version: 1,
+            progress,
+            updatedAt: new Date().toISOString()
+        }));
+
+        syncEnabled = true;
+
+        renderStats();
+        startDeck();
+
+        showSyncStatus("Cloud sync connected ✓");
+
+        await uploadProgress();
+
+    } catch (error) {
+        if (error.status === 401) {
+            localStorage.removeItem(SYNC_PASSWORD_KEY);
+            syncPassword = "";
+            showSyncStatus("Incorrect password. Please try again.");
+
+            if (askForSyncPassword()) {
+                return connectCloudSync();
+            }
+        } else {
+            showSyncStatus("Cloud sync unavailable: " + error.message);
+        }
+    }
+}
+
+async function uploadProgress() {
+    if (!syncEnabled) return;
+
+    if (syncInFlight) {
+        syncPending = true;
+        return;
+    }
+
+    syncInFlight = true;
+
+    try {
+        await cloudRequest("POST", {progress});
+        showSyncStatus("Cloud sync saved ✓");
+
+    } catch (error) {
+        showSyncStatus("Cloud save failed: " + error.message);
+
+        if (error.status === 401) {
+            syncEnabled = false;
+            syncPassword = "";
+            localStorage.removeItem(SYNC_PASSWORD_KEY);
+        }
+
+    } finally {
+        syncInFlight = false;
+
+        if (syncPending) {
+            syncPending = false;
+            uploadProgress();
+        }
+    }
+}
+
+function scheduleCloudSave() {
+    if (!syncEnabled) return;
+
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(uploadProgress, 700);
+}
+
+
 const $ = id => document.getElementById(id);
 const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function getRecord(id){return progress[id] || {correct:0,wrong:0,attempts:0,bookmarked:false};}
 function isMastered(id){return getRecord(id).correct >= 5;}
-function saveProgress(){localStorage.setItem(STORAGE_KEY, JSON.stringify({version:1,progress,updatedAt:new Date().toISOString()}));renderStats();}
+function saveProgress(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    version:1,
+    progress,
+    updatedAt:new Date().toISOString()
+  }));
+  renderStats();
+  scheduleCloudSave();
+}
 function loadProgress(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");progress=saved.progress||{};}catch(e){progress={};}}
 function setView(view){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
@@ -205,7 +382,10 @@ async function init(){
     if(!response.ok)throw new Error("Die Fragen-Datei konnte nicht geladen werden.");
     questions=await response.json();
     if(!questions.length)throw new Error("Keine Fragen gefunden.");
-    loadProgress();renderStats();startDeck();
+    loadProgress();
+    renderStats();
+    startDeck();
+    await connectCloudSync();
   }catch(err){
     document.querySelector("main").innerHTML=`<div class="exam-panel"><h2>Fragen konnten nicht geladen werden</h2><p>${esc(err.message)} Bitte öffne die Website über GitHub Pages oder einen lokalen Webserver. Ein direktes Öffnen der index.html per file:// kann das Laden der JSON-Datei blockieren.</p></div>`;
   }
