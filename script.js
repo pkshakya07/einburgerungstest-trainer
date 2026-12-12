@@ -144,18 +144,51 @@ async function cloudRequest(method, body) {
     return data;
 }
 
+
 function mergeProgress(local, cloud) {
-    const merged = {...(cloud || {})};
+    const localReset = Number(local?.__resetAt) || 0;
+    const cloudReset = Number(cloud?.__resetAt) || 0;
+    const resetAt = Math.max(localReset, cloudReset);
 
-    for (const [id, record] of Object.entries(local || {})) {
-        const existing = merged[id] || {};
+    let merged;
 
-        merged[id] = {
-            correct: Math.max(Number(existing.correct) || 0, Number(record.correct) || 0),
-            wrong: Math.max(Number(existing.wrong) || 0, Number(record.wrong) || 0),
-            attempts: Math.max(Number(existing.attempts) || 0, Number(record.attempts) || 0),
-            bookmarked: Boolean(existing.bookmarked || record.bookmarked)
-        };
+    // A newer reset wins over all older progress.
+    if (localReset > cloudReset) {
+        merged = {...(local || {})};
+    } else if (cloudReset > localReset) {
+        merged = {...(cloud || {})};
+    } else {
+        merged = {...(cloud || {})};
+
+        for (const [id, record] of Object.entries(local || {})) {
+            if (id === "__resetAt") continue;
+
+            const existing = merged[id] || {};
+
+            merged[id] = {
+                correct: Math.max(
+                    Number(existing.correct) || 0,
+                    Number(record.correct) || 0
+                ),
+                wrong: Math.max(
+                    Number(existing.wrong) || 0,
+                    Number(record.wrong) || 0
+                ),
+                attempts: Math.max(
+                    Number(existing.attempts) || 0,
+                    Number(record.attempts) || 0
+                ),
+                bookmarked: Boolean(
+                    existing.bookmarked || record.bookmarked
+                )
+            };
+        }
+    }
+
+    delete merged.__resetAt;
+
+    if (resetAt) {
+        merged.__resetAt = resetAt;
     }
 
     return merged;
@@ -426,9 +459,72 @@ function exportProgress(){
 function importProgress(file){
   const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!obj.progress||typeof obj.progress!=="object")throw new Error("Ungültige Datei");progress=obj.progress;saveProgress();renderProgress();alert("Fortschritt wurde importiert.");}catch(e){alert("Die Datei konnte nicht gelesen werden. Bitte wähle einen gültigen Fortschritts-Export.");}};reader.readAsText(file);
 }
-function resetProgress(){
-  if(!confirm("Möchtest du wirklich deinen gesamten Lernfortschritt auf diesem Gerät löschen?"))return;
-  progress={};cycleAnswers={};saveProgress();renderProgress();renderCard();
+
+function resetProgress() {
+    const hasProgress = Object.keys(progress).some(
+        id => id !== "__resetAt"
+    );
+
+    if (!hasProgress) {
+        alert("There is no saved learning progress to reset.");
+        return;
+    }
+
+    const firstConfirm = confirm(
+        "Reset ALL learning progress, including correct answers, " +
+        "mistakes and bookmarks, on BOTH devices? This cannot be undone."
+    );
+
+    if (!firstConfirm) return;
+
+    const secondConfirm = prompt(
+        'Final confirmation: type RESET (capital letters) to continue.'
+    );
+
+    if (secondConfirm !== "RESET") {
+        alert("Reset cancelled. Your progress has not been changed.");
+        return;
+    }
+
+    // Cancel any scheduled upload of the old progress.
+    clearTimeout(syncTimer);
+
+    // The marker tells other devices that older progress must be discarded.
+    const previousReset = Number(progress.__resetAt) || 0;
+    const resetAt = Math.max(Date.now(), previousReset + 1);
+
+    progress = {
+        __resetAt: resetAt
+    };
+
+    cycleAnswers = {};
+    selectedAnswer = null;
+
+    // Save the empty progress locally.
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1,
+        progress,
+        updatedAt: new Date().toISOString()
+    }));
+
+    // Refresh all progress displays and the question deck.
+    renderStats();
+    renderProgress();
+    startDeck();
+
+    if (syncEnabled) {
+        showSyncStatus("Resetting progress on both devices...");
+        uploadProgress();
+    } else {
+        showSyncStatus(
+            "Progress reset locally. Cloud sync is not connected yet."
+        );
+    }
+
+    alert(
+        "Your learning progress has been reset. " +
+        "The reset will synchronise with your other device through cloud sync."
+    );
 }
 function startExam(){
   const qs=shuffle(questions).slice(0,30);
