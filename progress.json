@@ -1,6 +1,115 @@
 {
   "app": "Einbürgerungstest Trainer",
   "version": 1,
-  "updatedAt": null,
-  "progress": {}
+  "updatedAt": "2026-12-12T10:37:53.998Z",
+  "progress": {
+    "f31": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f197": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f103": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f199": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f216": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f56": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f15": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f19": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f5": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f267": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f66": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f69": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f151": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f223": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f290": {
+      "correct": 1,
+      "wrong": 0,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f209": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f23": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f292": {
+      "correct": 0,
+      "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    }
+  }
 }
