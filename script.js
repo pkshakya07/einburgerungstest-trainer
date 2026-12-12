@@ -39,15 +39,79 @@ function showSyncStatus(message) {
 }
 
 function askForSyncPassword() {
-    const entered = prompt(
-        "Enter your Cloudflare SYNC_PASSWORD. Cancel to use this device only."
-    );
+    return new Promise(resolve => {
+        const main = document.querySelector("main");
 
-    if (!entered) return false;
+        if (!main) {
+            resolve(null);
+            return;
+        }
 
-    syncPassword = entered;
-    localStorage.setItem(SYNC_PASSWORD_KEY, syncPassword);
-    return true;
+        document.getElementById("syncConnectPanel")?.remove();
+
+        const panel = document.createElement("section");
+        panel.id = "syncConnectPanel";
+        panel.style.cssText = `
+            max-width:480px;
+            margin:20px auto;
+            padding:20px;
+            border:1px solid var(--border,#ccc);
+            border-radius:14px;
+            text-align:center;
+        `;
+
+        panel.innerHTML = `
+            <h3 style="margin-top:0">Connect cloud progress</h3>
+            <p style="font-size:14px;opacity:.8">
+                Enter your Cloudflare sync password to load and save
+                your training progress across devices.
+            </p>
+            <form id="syncPasswordForm">
+                <input
+                    id="syncPasswordInput"
+                    type="password"
+                    placeholder="Sync password"
+                    autocomplete="current-password"
+                    required
+                    style="width:100%;box-sizing:border-box;padding:12px;
+                    margin:10px 0;border-radius:8px;
+                    border:1px solid var(--border,#ccc)"
+                >
+                <button type="submit" class="primary-btn">
+                    Connect
+                </button>
+                <button type="button" id="syncCancelButton"
+                    class="secondary-btn">
+                    Use this device only
+                </button>
+            </form>
+            <p id="syncPasswordError"
+                style="color:#d33;font-size:13px"></p>
+        `;
+
+        main.prepend(panel);
+
+        const input = panel.querySelector("#syncPasswordInput");
+        const form = panel.querySelector("#syncPasswordForm");
+
+        function finish(value) {
+            panel.remove();
+            resolve(value);
+        }
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+
+            const value = input.value.trim();
+
+            if (value) finish(value);
+        });
+
+        panel.querySelector("#syncCancelButton")
+            .addEventListener("click", () => finish(null));
+
+        input.focus();
+    });
 }
 
 async function cloudRequest(method, body) {
@@ -98,13 +162,24 @@ function mergeProgress(local, cloud) {
 }
 
 async function connectCloudSync() {
-    if (!syncPassword && !askForSyncPassword()) {
-        showSyncStatus("Device-only mode · cloud sync not connected");
-        return;
+    if (!syncPassword) {
+        const entered = await askForSyncPassword();
+
+        if (!entered) {
+            showSyncStatus("Device-only mode · cloud sync not connected");
+            return;
+        }
+
+        syncPassword = entered;
     }
+
+    showSyncStatus("Connecting to cloud progress...");
 
     try {
         const data = await cloudRequest("GET");
+
+        // Store password only after successful authentication
+        localStorage.setItem(SYNC_PASSWORD_KEY, syncPassword);
 
         progress = mergeProgress(progress, data.progress || {});
 
@@ -127,11 +202,18 @@ async function connectCloudSync() {
         if (error.status === 401) {
             localStorage.removeItem(SYNC_PASSWORD_KEY);
             syncPassword = "";
-            showSyncStatus("Incorrect password. Please try again.");
 
-            if (askForSyncPassword()) {
+            showSyncStatus("Password incorrect. Please try again.");
+
+            const entered = await askForSyncPassword();
+
+            if (entered) {
+                syncPassword = entered;
                 return connectCloudSync();
             }
+
+            showSyncStatus("Device-only mode · cloud sync not connected");
+
         } else {
             showSyncStatus("Cloud sync unavailable: " + error.message);
         }
