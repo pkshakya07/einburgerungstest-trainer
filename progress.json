@@ -1,7 +1,7 @@
 {
   "app": "Einbürgerungstest Trainer",
   "version": 1,
-  "updatedAt": "2026-12-12T10:40:51.554Z",
+  "updatedAt": "2026-12-12T10:41:13.234Z",
   "progress": {
     "f31": {
       "correct": 1,
@@ -132,6 +132,12 @@
     "f62": {
       "correct": 0,
       "wrong": 1,
+      "attempts": 1,
+      "bookmarked": false
+    },
+    "f54": {
+      "correct": 1,
+      "wrong": 0,
       "attempts": 1,
       "bookmarked": false
     }
