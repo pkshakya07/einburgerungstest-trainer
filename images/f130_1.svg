@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 664 554" role="img" aria-label="Vier ausgefüllte Muster-Stimmzettel, nummeriert 1 bis 4">
+<style>.h{font:700 15px system-ui,sans-serif;text-anchor:middle;fill:#16202E}.t{font:600 14px system-ui,sans-serif;fill:#16202E}.s{font:12px system-ui,sans-serif;fill:#4D5868}.box{fill:#fff;stroke:#16202E;stroke-width:1.5}.x{stroke:#B3261E;stroke-width:3;stroke-linecap:round}.num{font:700 18px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}</style>
+<g transform="translate(0,0)">
+<rect width="300" height="230" rx="4" fill="#fff" stroke="#16202E" stroke-width="1.5"/>
+<circle cx="-2" cy="-2" r="17" fill="#0F4C5C"/><text x="-2" y="-1" class="num">1</text>
+<text x="75" y="24" class="h">Erststimme</text><text x="225" y="24" class="h">Zweitstimme</text>
+<line x1="150.0" y1="8" x2="150.0" y2="222" stroke="#16202E" stroke-width="1"/>
+<line x1="8" y1="38" x2="292" y2="38" stroke="#D5DCE4"/>
+<text x="14" y="56" class="t">Kandidat A</text><text x="14" y="72" class="s">Partei A</text>
+<circle cx="128.0" cy="59" r="11" class="box"/><circle cx="172.0" cy="59" r="11" class="box"/>
+<text x="194.0" y="64" class="t">Partei A</text>
+<path d="M120.0,51L136.0,67M136.0,51L120.0,67" class="x"/>
+<line x1="8" y1="82" x2="292" y2="82" stroke="#D5DCE4"/>
+<text x="14" y="100" class="t">Kandidatin B</text><text x="14" y="116" class="s">Partei B</text>
+<circle cx="128.0" cy="103" r="11" class="box"/><circle cx="172.0" cy="103" r="11" class="box"/>
+<text x="194.0" y="108" class="t">Partei B</text>
+<path d="M164.0,95L180.0,111M180.0,95L164.0,111" class="x"/>
+<line x1="8" y1="126" x2="292" y2="126" stroke="#D5DCE4"/>
+<text x="14" y="144" class="t">Kandidat C</text><text x="14" y="160" class="s">Partei C</text>
+<circle cx="128.0" cy="147" r="11" class="box"/><circle cx="172.0" cy="147" r="11" class="box"/>
+<text x="194.0" y="152" class="t">Partei C</text>
+<line x1="8" y1="170" x2="292" y2="170" stroke="#D5DCE4"/>
+<text x="14" y="188" class="t">Kandidatin D</text><text x="14" y="204" class="s">Partei D</text>
+<circle cx="128.0" cy="191" r="11" class="box"/><circle cx="172.0" cy="191" r="11" class="box"/>
+<text x="194.0" y="196" class="t">Partei D</text>
+</g>
+<g transform="translate(340,0)">
+<rect width="300" height="230" rx="4" fill="#fff" stroke="#16202E" stroke-width="1.5"/>
+<circle cx="-2" cy="-2" r="17" fill="#0F4C5C"/><text x="-2" y="-1" class="num">2</text>
+<text x="75" y="24" class="h">Erststimme</text><text x="225" y="24" class="h">Zweitstimme</text>
+<line x1="150.0" y1="8" x2="150.0" y2="222" stroke="#16202E" stroke-width="1"/>
+<line x1="8" y1="38" x2="292" y2="38" stroke="#D5DCE4"/>
+<text x="14" y="56" class="t">Kandidat A</text><text x="14" y="72" class="s">Partei A</text>
+<circle cx="128.0" cy="59" r="11" class="box"/><circle cx="172.0" cy="59" r="11" class="box"/>
+<text x="194.0" y="64" class="t">Partei A</text>
+<path d="M164.0,51L180.0,67M180.0,51L164.0,67" class="x"/>
+<line x1="8" y1="82" x2="292" y2="82" stroke="#D5DCE4"/>
+<text x="14" y="100" class="t">Kandidatin B</text><text x="14" y="116" class="s">Partei B</text>
+<circle cx="128.0" cy="103" r="11" class="box"/><circle cx="172.0" cy="103" r="11" class="box"/>
+<text x="194.0" y="108" class="t">Partei B</text>
+<line x1="8" y1="126" x2="292" y2="126" stroke="#D5DCE4"/>
+<text x="14" y="144" class="t">Kandidat C</text><text x="14" y="160" class="s">Partei C</text>
+<circle cx="128.0" cy="147" r="11" class="box"/><circle cx="172.0" cy="147" r="11" class="box"/>
+<text x="194.0" y="152" class="t">Partei C</text>
+<path d="M164.0,139L180.0,155M180.0,139L164.0,155" class="x"/>
+<line x1="8" y1="170" x2="292" y2="170" stroke="#D5DCE4"/>
+<text x="14" y="188" class="t">Kandidatin D</text><text x="14" y="204" class="s">Partei D</text>
+<circle cx="128.0" cy="191" r="11" class="box"/><circle cx="172.0" cy="191" r="11" class="box"/>
+<text x="194.0" y="196" class="t">Partei D</text>
+</g>
+<g transform="translate(0,280)">
+<rect width="300" height="230" rx="4" fill="#fff" stroke="#16202E" stroke-width="1.5"/>
+<circle cx="-2" cy="-2" r="17" fill="#0F4C5C"/><text x="-2" y="-1" class="num">3</text>
+<text x="75" y="24" class="h">Erststimme</text><text x="225" y="24" class="h">Zweitstimme</text>
+<line x1="150.0" y1="8" x2="150.0" y2="222" stroke="#16202E" stroke-width="1"/>
+<line x1="8" y1="38" x2="292" y2="38" stroke="#D5DCE4"/>
+<text x="14" y="56" class="t">Kandidat A</text><text x="14" y="72" class="s">Partei A</text>
+<circle cx="128.0" cy="59" r="11" class="box"/><circle cx="172.0" cy="59" r="11" class="box"/>
+<text x="194.0" y="64" class="t">Partei A</text>
+<line x1="8" y1="82" x2="292" y2="82" stroke="#D5DCE4"/>
+<text x="14" y="100" class="t">Kandidatin B</text><text x="14" y="116" class="s">Partei B</text>
+<circle cx="128.0" cy="103" r="11" class="box"/><circle cx="172.0" cy="103" r="11" class="box"/>
+<text x="194.0" y="108" class="t">Partei B</text>
+<path d="M120.0,95L136.0,111M136.0,95L120.0,111" class="x"/>
+<line x1="8" y1="126" x2="292" y2="126" stroke="#D5DCE4"/>
+<text x="14" y="144" class="t">Kandidat C</text><text x="14" y="160" class="s">Partei C</text>
+<circle cx="128.0" cy="147" r="11" class="box"/><circle cx="172.0" cy="147" r="11" class="box"/>
+<text x="194.0" y="152" class="t">Partei C</text>
+<path d="M120.0,139L136.0,155M136.0,139L120.0,155" class="x"/>
+<line x1="8" y1="170" x2="292" y2="170" stroke="#D5DCE4"/>
+<text x="14" y="188" class="t">Kandidatin D</text><text x="14" y="204" class="s">Partei D</text>
+<circle cx="128.0" cy="191" r="11" class="box"/><circle cx="172.0" cy="191" r="11" class="box"/>
+<text x="194.0" y="196" class="t">Partei D</text>
+</g>
+<g transform="translate(340,280)">
+<rect width="300" height="230" rx="4" fill="#fff" stroke="#16202E" stroke-width="1.5"/>
+<circle cx="-2" cy="-2" r="17" fill="#0F4C5C"/><text x="-2" y="-1" class="num">4</text>
+<text x="75" y="24" class="h">Erststimme</text><text x="225" y="24" class="h">Zweitstimme</text>
+<line x1="150.0" y1="8" x2="150.0" y2="222" stroke="#16202E" stroke-width="1"/>
+<line x1="8" y1="38" x2="292" y2="38" stroke="#D5DCE4"/>
+<text x="14" y="56" class="t">Kandidat A</text><text x="14" y="72" class="s">Partei A</text>
+<circle cx="128.0" cy="59" r="11" class="box"/><circle cx="172.0" cy="59" r="11" class="box"/>
+<text x="194.0" y="64" class="t">Partei A</text>
+<path d="M120.0,51L136.0,67M136.0,51L120.0,67" class="x"/>
+<line x1="8" y1="82" x2="292" y2="82" stroke="#D5DCE4"/>
+<text x="14" y="100" class="t">Kandidatin B</text><text x="14" y="116" class="s">Partei B</text>
+<circle cx="128.0" cy="103" r="11" class="box"/><circle cx="172.0" cy="103" r="11" class="box"/>
+<text x="194.0" y="108" class="t">Partei B</text>
+<path d="M120.0,95L136.0,111M136.0,95L120.0,111" class="x"/>
+<line x1="8" y1="126" x2="292" y2="126" stroke="#D5DCE4"/>
+<text x="14" y="144" class="t">Kandidat C</text><text x="14" y="160" class="s">Partei C</text>
+<circle cx="128.0" cy="147" r="11" class="box"/><circle cx="172.0" cy="147" r="11" class="box"/>
+<text x="194.0" y="152" class="t">Partei C</text>
+<path d="M120.0,139L136.0,155M136.0,139L120.0,155" class="x"/>
+<line x1="8" y1="170" x2="292" y2="170" stroke="#D5DCE4"/>
+<text x="14" y="188" class="t">Kandidatin D</text><text x="14" y="204" class="s">Partei D</text>
+<circle cx="128.0" cy="191" r="11" class="box"/><circle cx="172.0" cy="191" r="11" class="box"/>
+<text x="194.0" y="196" class="t">Partei D</text>
+</g>
+</svg>

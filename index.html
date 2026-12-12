@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <meta name="description" content="Bilingualer Einbürgerungstest-Lerntrainer mit Karteikarten, Fortschritt und Wiederholung.">
+  <title>Einbürgerungstest Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Startseite">
+      <span class="brand-mark">§</span>
+      <span><strong>Einbürgerungstest</strong><small>LERNTRAINER · DE / EN</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-indicator"><i></i> Lokal gespeichert</span>
+      <button class="icon-btn" id="themeBtn" title="Darstellung wechseln" aria-label="Darstellung wechseln">◐</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">DEIN LERNBEREICH</p>
+        <h1>Schritt für Schritt<br><em>zum sicheren Wissen.</em></h1>
+        <p class="welcome-copy">300 allgemeine Fragen · Deutsch und Englisch · Dein persönlicher Lernfortschritt</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Lernfortschritt">
+      <article class="stat-card"><span class="stat-label">Gelernt</span><strong id="statMastered">0</strong><span class="stat-foot">von 300 Fragen</span><div class="mini-track"><i id="masteredBar"></i></div></article>
+      <article class="stat-card"><span class="stat-label">Bearbeitet</span><strong id="statAttempted">0</strong><span class="stat-foot">verschiedene Fragen</span></article>
+      <article class="stat-card"><span class="stat-label">Richtig beantwortet</span><strong id="statCorrect">0</strong><span class="stat-foot">Antworten insgesamt</span></article>
+      <article class="stat-card"><span class="stat-label">Trefferquote</span><strong id="statAccuracy">0%</strong><span class="stat-foot">über alle Versuche</span></article>
+    </section>
+
+    <nav class="tabs" aria-label="Hauptnavigation">
+      <button class="tab active" data-view="practice">✧ Karteikarten</button>
+      <button class="tab" data-view="progress">▥ Fortschritt</button>
+      <button class="tab" data-view="exam">◷ Prüfungstraining</button>
+    </nav>
+
+    <section id="practiceView" class="view">
+      <div class="practice-toolbar">
+        <div>
+          <p class="eyebrow">ENDLOS LERNEN</p>
+          <h2>Frage für Frage</h2>
+        </div>
+        <div class="filter-wrap">
+          <label for="questionFilter">Fragen auswählen</label>
+          <select id="questionFilter">
+            <option value="all">Alle Fragen · 300</option>
+            <option value="unlearned">Noch nicht gelernt</option>
+            <option value="mistakes">Mit Fehlern</option>
+            <option value="learned">Bereits gelernt</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="deck-progress">
+        <div class="deck-progress-text"><span id="deckLabel">Zufällige Lernrunde</span><strong id="deckCount">1 / 300</strong></div>
+        <div class="progress-track"><i id="deckBar"></i></div>
+      </div>
+
+      <article class="question-card" id="questionCard">
+        <div class="card-topline">
+          <span class="question-tag" id="questionTag">ALLGEMEIN · DE-G-001</span>
+          <button class="bookmark-btn" id="bookmarkBtn" title="Frage merken">☆ <span>Merken</span></button>
+        </div>
+        <div id="questionImage" class="question-image hidden"></div>
+        <div class="question-copy">
+          <div class="language-label">DEUTSCH</div>
+          <h2 id="questionDE">Frage wird geladen …</h2>
+          <div class="language-label english-label">ENGLISH</div>
+          <p id="questionEN"></p>
+        </div>
+        <div class="answer-heading"><span>DEINE ANTWORT</span><small>Wähle eine Möglichkeit</small></div>
+        <div class="options" id="options"></div>
+        <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+        <details id="explanation" class="explanation hidden">
+          <summary>Richtige Antwort & Erklärung anzeigen <span>＋</span></summary>
+          <div class="explanation-body">
+            <p class="correct-line" id="correctAnswer"></p>
+            <p id="explanationText"></p>
+            <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer" class="source-link">Quelle öffnen ↗</a>
+          </div>
+        </details>
+        <div class="card-footer">
+          <div class="mastery">
+            <span class="mastery-label">LERNSTATUS</span>
+            <div class="mastery-dots" id="masteryDots" aria-label="0 von 5 richtigen Antworten"></div>
+            <small id="masteryText">0 / 5 richtig · noch nicht gelernt</small>
+          </div>
+          <div class="card-nav">
+            <button class="secondary-btn" id="prevBtn">← Zurück</button>
+            <button class="primary-btn" id="nextBtn">Weiter →</button>
+          </div>
+        </div>
+      </article>
+      <p class="keyboard-hint">Tipp: Mit den Pfeiltasten ← → kannst du zwischen den Fragen wechseln.</p>
+    </section>
+
+    <section id="progressView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">DEINE ENTWICKLUNG</p><h2>Fortschritt im Überblick</h2></div></div>
+      <div class="progress-summary">
+        <div><span class="big-number" id="progressMastered">0</span><span>Fragen gelernt</span></div>
+        <div><span class="big-number" id="progressRemaining">300</span><span>Noch offen</span></div>
+        <div><span class="big-number" id="progressWrong">0</span><span>Mit Fehlern</span></div>
+      </div>
+      <div class="progress-panel">
+        <div class="panel-heading"><div><h3>Dein Lernziel</h3><p>Eine Frage gilt nach fünf richtigen Antworten als gelernt.</p></div><strong id="goalPercent">0%</strong></div>
+        <div class="progress-track large"><i id="goalBar"></i></div>
+      </div>
+      <div class="progress-panel">
+        <div class="panel-heading"><div><h3>Fragenstatus</h3><p>Deine Fragen nach Lernstand.</p></div></div>
+        <div class="status-legend"><span><i class="dot green"></i> Gelernt</span><span><i class="dot amber"></i> In Arbeit</span><span><i class="dot grey"></i> Noch nicht begonnen</span></div>
+        <div class="stacked-track"><i id="learnedSegment"></i><i id="workingSegment"></i><i id="newSegment"></i></div>
+      </div>
+      <div class="progress-panel">
+        <div class="panel-heading"><div><h3>Schwierige Fragen</h3><p>Fragen, bei denen du mindestens einen Fehler gemacht hast.</p></div><button class="text-btn" id="practiceMistakesBtn">Jetzt üben →</button></div>
+        <div id="mistakesList" class="mistakes-list">Noch keine Fehler – weiter so!</div>
+      </div>
+      <div class="data-actions">
+        <div><h3>Deine Daten sichern</h3><p>Exportiere deinen Lernstand, um ihn auf einem anderen Gerät wiederherzustellen.</p></div>
+        <div class="action-buttons"><button class="secondary-btn" id="exportBtn">↓ Fortschritt exportieren</button><label class="secondary-btn upload-btn">↑ Importieren<input type="file" id="importInput" accept="application/json,.json"></label><button class="danger-btn" id="resetBtn">Fortschritt zurücksetzen</button></div>
+      </div>
+    </section>
+
+    <section id="examView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">PRÜFUNGSTRAINING</p><h2>Teste dein Wissen</h2></div></div>
+      <div class="exam-notice"><strong>Hinweis zu deinem aktuellen Fragenbestand</strong><p>Deine Excel-Datei enthält 300 allgemeine Fragen, aber noch keine 10 Fragen für Mecklenburg-Vorpommern. Deshalb bietet diese Version einen 30-Fragen-Übungstest für den allgemeinen Fragenbestand – keine vollständige Simulation der offiziellen 33-Fragen-Prüfung.</p></div>
+      <div id="examSetup" class="exam-panel">
+        <div class="exam-symbol">◷</div><h3>30 Fragen · 60 Minuten</h3><p>30 zufällig ausgewählte allgemeine Fragen. Am Ende erhältst du dein Ergebnis und kannst deine Antworten überprüfen.</p>
+        <button class="primary-btn" id="startExamBtn">Übungstest starten →</button>
+      </div>
+      <div id="examRun" class="exam-panel hidden">
+        <div class="exam-run-top"><span id="examQuestionCount">Frage 1 / 30</span><strong id="examTimer">60:00</strong></div>
+        <div class="progress-track"><i id="examBar"></i></div>
+        <div id="examQuestion" class="exam-question"></div>
+        <div class="exam-controls"><button class="secondary-btn" id="examPrev">← Zurück</button><button class="primary-btn" id="examNext">Weiter →</button></div>
+        <button class="finish-btn" id="finishExamBtn">Test abgeben</button>
+      </div>
+      <div id="examResult" class="exam-panel hidden"></div>
+    </section>
+
+    <footer><span>Einbürgerungstest Trainer</span><span>Dein Lernstand bleibt auf diesem Gerät gespeichert.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
